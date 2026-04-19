@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="bg"></div>
+
+<div class="layout">
+
+  <!-- Sidebar -->
+  <aside class="sidebar glass">
+    <h2>🚆 Panel</h2>
+    <button onclick="show('home')">🏠 Home</button>
+    <button onclick="show('book')">🎟️ Book</button>
+    <button onclick="show('history')">📜 History</button>
+    <button onclick="show('admin')">👑 Admin</button>
+  </aside>
+
+  <!-- Main -->
+  <main class="content">
+
+    <!-- HOME -->
+    <div id="home" class="page">
+  <h1>Available Trains</h1>
+
+  <div id="trainList" class="cards"></div>
+</div>
+
+    <!-- BOOK -->
+    <section id="book" class="page" style="display:none">
+      <h1>Book Ticket</h1>
+
+      <div class="glass card">
+        <label>Train No</label>
+        <input id="trainNo" placeholder="e.g. 101">
+
+        <h3>Select Seat</h3>
+        <div id="seatGrid" class="seats"></div>
+
+        <button class="primary" onclick="pay()">💳 Pay & Book</button>
+        <p id="result"></p>
+      </div>
+    </section>
+
+    <!-- HISTORY -->
+    <section id="history" class="page" style="display:none">
+      <h1>Booking History</h1>
+      <div id="historyList" class="list"></div>
+    </section>
+
+   <!-- ADMIN -->
+<section id="admin" class="page" style="display:none">
+  <h1>Admin Panel</h1>
+
+  <div class="cards">
+
+    <!-- ADD TRAIN -->
+    <div class="glass card">
+      <h3>Add Train</h3>
+
+      <input id="trainId" placeholder="Train No">
+      <input id="trainName" placeholder="Name">
+      <input id="trainSeats" placeholder="Seats">
+
+      <button class="primary" onclick="addTrain()">Add</button>
+
+      <p id="adminMsg"></p>
+    </div>
+
+    <!-- SEARCH (optional UI only) -->
+    <div class="glass card">
+      <h3>Search Train</h3>
+      <input placeholder="Train No">
+      <button>Search</button>
+    </div>
+
+  </div>
+
+  <!-- NEW: TRAIN LIST -->
+  <h2>All Trains</h2>
+  <div id="adminTrainList" class="cards"></div>
+
+</section>
+
+  </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
